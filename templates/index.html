@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes & Tasks</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Левая панель: дерево задач -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Tasks</h2>
+            <span class="task-count" id="taskCount">0</span>
+        </div>
+
+        <div class="task-input-row">
+            <input type="text" id="newTaskInput" placeholder="New task..." autocomplete="off">
+            <button class="btn btn-primary btn-icon" id="addTaskBtn" title="Add task">+</button>
+        </div>
+
+        <div class="task-filter" id="taskFilter">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="active">Active</button>
+            <button class="filter-chip" data-filter="done">Done</button>
+        </div>
+
+        <div class="tree-container" id="treeContainer">
+            <div class="empty-state">No tasks. Create one above.</div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-ghost btn-sm" id="collapseAllBtn">Collapse all</button>
+            <button class="btn btn-ghost btn-sm" id="exportBtn">Export</button>
+        </div>
+    </aside>
+
+    <!-- Правая панель: заметки -->
+    <main class="main">
+        <div class="main-header">
+            <div class="main-header-left">
+                <h2>Notes</h2>
+                <span class="note-count" id="noteCount">0</span>
+            </div>
+            <div class="main-header-right">
+                <button class="btn btn-primary btn-sm" id="newNoteBtn">New note</button>
+            </div>
+        </div>
+
+        <!-- Список заметок -->
+        <div class="notes-list" id="notesList">
+            <div class="empty-state">No notes. Create one.</div>
+        </div>
+
+        <!-- Редактор заметки (скрыт изначально) -->
+        <div class="note-editor" id="noteEditor">
+            <div class="note-editor-header">
+                <input type="text" id="noteTitle" class="note-title-input" placeholder="Note title...">
+                <div class="note-editor-actions">
+                    <span class="note-save-indicator" id="saveIndicator">Saved</span>
+                    <button class="btn btn-ghost btn-sm" id="deleteNoteBtn">Delete</button>
+                </div>
+            </div>
+            <textarea id="noteContent" class="note-content-area" placeholder="Start writing..."></textarea>
+        </div>
+
+        <!-- Заглушка: нет выбранной заметки -->
+        <div class="note-empty" id="noteEmpty">
+            <div class="note-empty-icon">[ ]</div>
+            <p>Select a note or create a new one</p>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
